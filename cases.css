@@ -1499,3 +1499,11 @@ html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
  .case-page .case-figure-wrap:has(>.mobile-stacked-figures){border-radius:0;overflow:visible}
  .case-page .mobile-stacked-figures .mobile-image-surface{border-radius:calc(var(--mobile-surface-radius) / var(--surface-scale,1))!important}
 }
+
+/* All portfolio presentation corners share the same visible radius. */
+@media(max-width:760px){
+ .case-page{--mobile-surface-radius:16px;--mobile-image-radius:16px}
+ .case-page .next-case-card,.case-page .next-case-card .project-image,.case-page .next-case-card .project-image>img{border-radius:16px!important}
+ .case-page .case-figure-wrap .mobile-export-frame,.case-page .case-figure-wrap .mobile-image-surface{border-radius:calc(16px / var(--surface-scale,var(--figure-scale,1)))!important}
+ .case-page .f168,.bloom-case .f895 .f898,.bloom-case .f895 .f901,.case-page [data-name="System previews"] .f178{border-radius:calc(16px / var(--surface-scale,var(--figure-scale,1)))!important}
+}
