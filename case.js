@@ -20,13 +20,15 @@ document.querySelectorAll('.case-section [data-name]').forEach(el=>{
  if(/Единая карточка|Screens$|Скриншоты|Two columns$|Подложка|Rounded invitation/.test(name))el.classList.add('case-panel');
 });
 const bloomPreview=document.querySelector('[data-node-id="532:5249"]');
-if(bloomPreview){bloomPreview.classList.add('bloom-mockup');bloomPreview.innerHTML='<img src="assets/bloom.png" alt="Bloom app presented in a phone mockup" width="1672" height="941">'}
+if(bloomPreview){bloomPreview.classList.add('bloom-mockup');bloomPreview.innerHTML='<img src="assets/bloom.webp" alt="Bloom app presented in a phone mockup" width="1672" height="941">'}
 
 document.querySelectorAll('.case-section:not(.case-header) [data-name]').forEach(el=>{
  if(el.querySelector('img')||el.closest('.case-intro,#contact')||el.querySelector('svg')||(!el.querySelector('.case-secondary')&&!el.classList.contains('hypothesis-card')))return;
  const css=getComputedStyle(el);
  if(css.backgroundColor!=='rgba(0, 0, 0, 0)'&&parseFloat(css.paddingTop)>=24)el.classList.add('prose-panel');
 });
+const resumeTags=document.querySelector('.case-intro [data-name="Project tags"]');
+if(resumeTags){const a=document.createElement('a');a.className='resume-link mobile-resume-link';a.href='assets/sofia-vorobeva-resume-en.pdf';a.target='_blank';a.rel='noopener';a.innerHTML='<span class="lang-ru">Резюме · PDF</span><span class="lang-en">Resume · PDF</span>';resumeTags.after(a)}
 const sections=[...document.querySelectorAll('.case-section')];
 const records=sections.map(section=>({section,root:section.firstElementChild}));
 function fitSections(){
@@ -60,6 +62,7 @@ function fitSections(){
   }
  });
 }
+let imageLayoutFrame=0;document.querySelectorAll('img').forEach(img=>img.addEventListener('load',()=>{cancelAnimationFrame(imageLayoutFrame);imageLayoutFrame=requestAnimationFrame(fitSections)}));
 window.addEventListener('resize',fitSections);window.addEventListener('load',fitSections);document.fonts.ready.then(fitSections);fitSections();
 if(!reduced.matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target)}}),{threshold:.02});sections.slice(2).forEach(el=>{el.classList.add('motion-ready');observer.observe(el)})}
 

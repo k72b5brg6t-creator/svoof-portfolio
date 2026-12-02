@@ -1452,3 +1452,10 @@ html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
 .case-page #contact [data-name="Contact / Telegram"] p{font-size:16px;line-height:24px}
 .case-page #contact [data-name="Contact actions"]{width:300px}
 }
+@media(min-width:761px){
+.case-page .next-case-card .project-copy{display:flex;flex-direction:column;align-self:stretch;min-height:400px;padding-top:0;padding-bottom:0}
+.case-page .next-case-card .project-link{margin-top:auto;padding-top:24px;align-self:flex-start}
+}
+@media(max-width:900px){.case-page .case-header [data-name="Case navigation / Restored"]>.header-resume-link{display:none!important}}
+@media(max-width:760px){.case-page .case-intro .mobile-resume-link{display:block;font:400 14px/22px Onest,sans-serif!important;width:max-content!important;margin-top:0;margin-bottom:0}}
+@media(min-width:761px) and (max-width:900px){.case-page .case-header [data-name="Case navigation / Restored"]>.header-resume-link{display:block!important}}
