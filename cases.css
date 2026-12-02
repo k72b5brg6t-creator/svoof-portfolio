@@ -1459,3 +1459,19 @@ html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
 @media(max-width:900px){.case-page .case-header [data-name="Case navigation / Restored"]>.header-resume-link{display:none!important}}
 @media(max-width:760px){.case-page .case-intro .mobile-resume-link{display:block;font:400 14px/22px Onest,sans-serif!important;width:max-content!important;margin-top:0;margin-bottom:0}}
 @media(min-width:761px) and (max-width:900px){.case-page .case-header [data-name="Case navigation / Restored"]>.header-resume-link{display:block!important}}
+
+/* Presentation frames: one restrained contour, without stacked shadows. */
+.case-page .f168{border-radius:16px;overflow:hidden}
+.case-page .f168 .f169,.case-page .f168 .f171,.case-page .f168 .f172,.case-page .f168 img{border-radius:0!important;box-shadow:none!important}
+.bloom-case .f895{border-radius:20px;box-shadow:none}
+.bloom-case .f895 .f898,.bloom-case .f895 .f901{border-radius:12px;overflow:hidden;box-shadow:none}
+.bloom-case .f895 .f172,.bloom-case .f895 img{border-radius:0!important;box-shadow:none!important}
+.case-page [data-name="System previews"] .f178{border-radius:12px;overflow:hidden;box-shadow:none}
+.case-page [data-name="System previews"] .f178 img{border-radius:0!important;box-shadow:none!important}
+@media(max-width:760px){
+ .case-page .case-figure-wrap{border-radius:12px}
+ .case-page .case-figure-wrap .mobile-export-frame{border-radius:calc(8px / var(--figure-scale,1))!important;box-shadow:none!important}
+ .case-page .case-figure-wrap .mobile-export{border-radius:0!important;box-shadow:none!important}
+ .case-page .f168{border-radius:calc(8px / var(--figure-scale,1))}
+ .bloom-case .f895 .f898,.bloom-case .f895 .f901{border-radius:calc(8px / var(--figure-scale,1))}
+}

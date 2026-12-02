@@ -27,8 +27,6 @@ document.querySelectorAll('.case-section:not(.case-header) [data-name]').forEach
  const css=getComputedStyle(el);
  if(css.backgroundColor!=='rgba(0, 0, 0, 0)'&&parseFloat(css.paddingTop)>=24)el.classList.add('prose-panel');
 });
-const resumeTags=document.querySelector('.case-intro [data-name="Project tags"]');
-if(resumeTags){const a=document.createElement('a');a.className='resume-link mobile-resume-link';a.href='assets/sofia-vorobeva-resume-en.pdf';a.target='_blank';a.rel='noopener';a.innerHTML='<span class="lang-ru">Резюме · PDF</span><span class="lang-en">Resume · PDF</span>';resumeTags.after(a)}
 const sections=[...document.querySelectorAll('.case-section')];
 const records=sections.map(section=>({section,root:section.firstElementChild}));
 function fitSections(){
@@ -116,3 +114,12 @@ document.querySelectorAll('.case-section:not(.case-header):not(.case-intro)>div'
 });
 const caseTitle=document.querySelector('.case-intro [data-name="Title and description"]')||document.querySelector('.case-intro [data-node-id="532:4455"]');
 if(caseTitle){const title=caseTitle.firstElementChild;if(title){title.setAttribute('role','heading');title.setAttribute('aria-level','1')}}
+
+// Headings use no final full stop in either language.
+function cleanHeadingStops(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const texts=[];while(walker.nextNode())if(walker.currentNode.textContent.trim())texts.push(walker.currentNode);
+ for(const node of texts){const parent=node.parentElement;const last=parent===root?node===texts[texts.length-1]:!parent.nextElementSibling||parent.matches('[class*="lang-"],[data-i18n]');if(last){const value=node.textContent.replace(/(?<!\.)\.(\s*)$/,'$1');if(value!==node.textContent)node.textContent=value}}
+}
+const punctuationHeadings=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')];
+document.querySelectorAll('.case-page p').forEach(p=>{const s=getComputedStyle(p);if(parseFloat(s.fontSize)>=24&&parseInt(s.fontWeight)>=500&&!p.classList.contains('case-secondary'))punctuationHeadings.push(p)});
+for(const heading of new Set(punctuationHeadings)){cleanHeadingStops(heading);new MutationObserver(()=>cleanHeadingStops(heading)).observe(heading,{childList:true,subtree:true,characterData:true})}

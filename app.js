@@ -88,3 +88,12 @@ function updateMobileHeadline(){
  if(lang==='ru'&&first)first.innerHTML=innerWidth<=760?ru.headline1.replace(/<br\s*\/?>/g,' '):ru.headline1;
 }
 window.addEventListener('resize',updateMobileHeadline);updateMobileHeadline();
+
+// Headings use no final full stop in either language.
+function cleanHeadingStops(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const texts=[];while(walker.nextNode())if(walker.currentNode.textContent.trim())texts.push(walker.currentNode);
+ for(const node of texts){const parent=node.parentElement;const last=parent===root?node===texts[texts.length-1]:!parent.nextElementSibling||parent.matches('[class*="lang-"],[data-i18n]');if(last){const value=node.textContent.replace(/(?<!\.)\.(\s*)$/,'$1');if(value!==node.textContent)node.textContent=value}}
+}
+const punctuationHeadings=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')];
+document.querySelectorAll('.case-page p').forEach(p=>{const s=getComputedStyle(p);if(parseFloat(s.fontSize)>=24&&parseInt(s.fontWeight)>=500&&!p.classList.contains('case-secondary'))punctuationHeadings.push(p)});
+for(const heading of new Set(punctuationHeadings)){cleanHeadingStops(heading);new MutationObserver(()=>cleanHeadingStops(heading)).observe(heading,{childList:true,subtree:true,characterData:true})}
