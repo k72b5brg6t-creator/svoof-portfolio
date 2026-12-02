@@ -53,6 +53,14 @@ function fitSections(){
    root.querySelectorAll(':scope > .case-figure-wrap').forEach(wrap=>{
     const child=wrap.firstElementChild;const device=false;const hidden=getComputedStyle(child).display==='none';wrap.hidden=hidden;if(hidden){wrap.style.height='0px';return}const stacked=child.dataset.name==='System previews'||child.dataset.name==='Два места под приоритизацию';child.classList.toggle('mobile-stacked-figures',stacked);const base=stacked?640:1312;child.style.width=base+'px';child.style.flexShrink='0';child.style.transform='';const scale=(device?Math.min(250,section.clientWidth-64):section.clientWidth)/base;child.style.setProperty('--figure-scale',scale);
     child.querySelectorAll('img').forEach(img=>{if(img.offsetWidth>=400&&img.offsetHeight>=150&&img.parentElement.children.length===1){img.classList.add('mobile-export');img.parentElement.classList.add('mobile-export-frame')}});
+    child.style.setProperty('--surface-scale',scale);
+    // Presentation surfaces only; keep the product's own controls and phone shells intact.
+    child.classList.toggle('mobile-presentation-surface',Number.parseFloat(getComputedStyle(child).borderTopLeftRadius)>0);
+    child.querySelectorAll('div').forEach(frame=>{
+     const css=getComputedStyle(frame);const large=frame.offsetWidth>=base*.42&&frame.offsetHeight>=150;
+     const imageFrame=large&&frame.querySelector('img')&&(frame.children.length===1||frame.classList.contains('mobile-export-frame'));
+     frame.classList.toggle('mobile-image-surface',Boolean(imageFrame));
+    });
     const h=child.offsetHeight;child.style.transformOrigin='top left';child.style.transform='scale('+scale+')';wrap.style.height=h*scale+'px';
    });
   }else{

@@ -1475,3 +1475,27 @@ html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
  .case-page .f168{border-radius:calc(8px / var(--figure-scale,1))}
  .bloom-case .f895 .f898,.bloom-case .f895 .f901{border-radius:calc(8px / var(--figure-scale,1))}
 }
+
+/* Unscaled mobile research panel needs its own physical radius. */
+@media(max-width:760px){
+ .case-page .case-section [data-node-id="532:4532"]{width:100%;height:auto;min-height:0;padding:0!important;margin:0;border-radius:12px!important;filter:none;box-shadow:none;overflow:hidden;gap:0;justify-content:flex-start}
+ .case-page .case-section [data-node-id="532:4532"]>.veha-research-image{display:block;width:100%;height:auto;min-height:0;margin:0;padding:0;border-radius:0!important;box-shadow:none;filter:none}
+ html[lang=ru] .case-page [data-node-id="532:4532"]>.lang-en,html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
+ /* Framing adds no extra vertical inset around exported artwork. */
+ .case-page .case-figure-wrap{padding:0;margin-block:0;box-shadow:none;filter:none}
+ .case-page .case-section .prose-panel{filter:none;box-shadow:none!important}
+}
+
+/* One mobile presentation system, expressed in screen pixels after scaling. */
+@media(max-width:760px){
+ .case-page{--mobile-surface-radius:16px;--mobile-image-radius:8px}
+ .case-page .case-figure-wrap{border-radius:var(--mobile-surface-radius);overflow:hidden;box-shadow:none;filter:none}
+ .case-page .case-figure-wrap>.mobile-presentation-surface{border-radius:calc(var(--mobile-surface-radius) / var(--surface-scale,1))!important;box-shadow:none!important;filter:none!important;overflow:hidden}
+ .case-page .case-figure-wrap .mobile-image-surface{border-radius:calc(var(--mobile-image-radius) / var(--surface-scale,1))!important;box-shadow:none!important;filter:none!important;overflow:hidden}
+ .case-page .case-figure-wrap .mobile-image-surface img{border-radius:0!important;box-shadow:none!important;filter:none!important}
+ .case-page .case-section .case-panel,.case-page .case-section .prose-panel,.case-page .case-section .hypothesis-card,.case-page .next-case-card,.case-page #contact>div,.case-page #contact>div>div,.case-page .ice-table-wrap{border-radius:var(--mobile-surface-radius)!important;box-shadow:none!important;filter:none!important}
+ .case-page .case-section [data-node-id="532:4532"]{border-radius:var(--mobile-surface-radius)!important}
+ .case-page .next-case-card .project-image{border-radius:var(--mobile-image-radius)!important}
+ .case-page .case-figure-wrap:has(>.mobile-stacked-figures){border-radius:0;overflow:visible}
+ .case-page .mobile-stacked-figures .mobile-image-surface{border-radius:calc(var(--mobile-surface-radius) / var(--surface-scale,1))!important}
+}
