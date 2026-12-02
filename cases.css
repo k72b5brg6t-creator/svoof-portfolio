@@ -1507,3 +1507,10 @@ html[lang=en] .case-page [data-node-id="532:4532"]>.lang-ru{display:none}
  .case-page .case-figure-wrap .mobile-export-frame,.case-page .case-figure-wrap .mobile-image-surface{border-radius:calc(16px / var(--surface-scale,var(--figure-scale,1)))!important}
  .case-page .f168,.bloom-case .f895 .f898,.bloom-case .f895 .f901,.case-page [data-name="System previews"] .f178{border-radius:calc(16px / var(--surface-scale,var(--figure-scale,1)))!important}
 }
+
+/* Scaled presentation panels must override the unscaled prose-panel rule. */
+@media(max-width:760px){
+ .case-page .case-section .case-figure-wrap .case-panel,
+ .case-page .case-section .case-figure-wrap .prose-panel,
+ .case-page .case-section .case-figure-wrap>.mobile-presentation-surface{border-radius:calc(16px / var(--surface-scale,var(--figure-scale,1)))!important}
+}
