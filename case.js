@@ -32,6 +32,7 @@ const records=sections.map(section=>({section,root:section.firstElementChild}));
 function fitSections(){
  const mobile=innerWidth<=760;
  records.forEach(({section,root})=>{
+  if(root.classList.contains('veha-v2')){root.style.width='100%';root.style.height='auto';root.style.transform='none';section.style.height='auto';return}
   root.style.transform='';root.style.transformOrigin='';root.style.setProperty('--case-scale','1');section.style.height='';root.style.width='1312px';root.style.height=mobile?'auto':'';root.style.minHeight=mobile?'':(root.dataset.designHeight||0)+'px';
   if(!mobile||root.dataset.nodeId==='532:4484'){root.classList.remove('mobile-device-gallery');root.querySelectorAll(':scope > .case-figure-wrap').forEach(w=>{const c=w.firstElementChild;c.style.width='';c.style.transform='';c.style.transformOrigin='';w.replaceWith(c)});root.querySelectorAll(':scope > .mobile-copy').forEach(c=>{c.style.width='';c.style.maxWidth='';c.classList.remove('mobile-copy')})}
   if(mobile&&root.dataset.nodeId==='532:4484'){
